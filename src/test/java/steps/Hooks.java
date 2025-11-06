@@ -1,0 +1,28 @@
+package steps;
+
+import static utils.Utils.acessarApp;
+import static utils.Utils.driver;
+//import static utils.Utils.gerarScreenShot;
+import static utils.Utils.gerarScreenShot;
+
+import java.net.MalformedURLException;
+
+import io.cucumber.core.api.Scenario;
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+import utils.Utils;
+
+public class Hooks {
+	@Before
+	public void setup() throws MalformedURLException, InterruptedException {
+		acessarApp();
+
+	}
+
+	@After
+	public void fecharAPP(Scenario cenario)  throws InterruptedException {
+		gerarScreenShot(cenario);
+		driver.quit();
+
+	}
+}
